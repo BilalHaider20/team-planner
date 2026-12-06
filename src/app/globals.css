@@ -141,6 +141,22 @@
 [data-space="team"] {
   --space: #5b3a8c;
 }
+@keyframes shimmer {
+  to { transform: translateX(100%); }
+}
+@keyframes float {
+  50% { transform: translateY(-6px); }
+}
+@keyframes pop {
+  0% { transform: scale(0.4); }
+  60% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+@theme inline {
+  --animate-shimmer: shimmer 1.4s infinite;
+  --animate-float: float 3.2s ease-in-out infinite;
+  --animate-pop: pop 320ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
 @media (prefers-reduced-motion: reduce) {
   * { transition-duration: 0s !important; animation-duration: 0s !important; }
 }
